@@ -177,3 +177,5 @@ python -m utils.smart_capunit_generator "网络请求库读取并解析JSON配�
 
 pytest ./generated/test_Dbcon.py -v
 python cli.py generate capunits/Dbcon.capunit --schema metadata/capunit_schema.json
+
+python cli.py generate capunits/FileIoTool.capunit --schema metadata/capunit_schema.json
