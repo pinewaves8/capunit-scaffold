@@ -1,0 +1,172 @@
+# CapUnit Specification v1.0
+# This is the canonical YAML representation of the CapUnit JSON Schema.
+# It defines the structure and rules for all .capunit files.
+
+name: capunit_spec
+version: "1.0.0"
+python_version: ">=3.8,<3.14"
+description: The official specification for Capability Unit (.capunit) files.
+long_description: |
+  This CapUnit file serves as the self-describing, machine-readable specification 
+  for the Capability Unit format itself. It defines all required and optional fields,
+  their types, constraints, and validation rules to ensure LLMs and tools can 
+  consistently generate and validate industrial-grade capability modules.
+status: completed
+author: CapUnit Working Group <spec@capunit-spec.org>
+created: 2026-03-01
+updated: 2026-03-01
+license: CC-BY-4.0
+
+built_in_deps:
+  - json
+  - re
+  - typing
+
+dependencies: []
+dev_dependencies:
+  - jsonschema >=4.0.0
+  - pyyaml >=6.0.0
+
+code_standards:
+  pep8: true
+  typing: true
+  logging: false
+  error_handling: detailed
+  coverage: 100
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-01"
+    changes: Initial release of the CapUnit Specification v1.0.
+
+interface:
+  class_name: CapUnitSpec
+  doc: |
+    The core interface definition for a Capability Unit.
+    This class is not meant to be instantiated but serves as a template for code generators.
+  methods:
+    - name: __init__
+      description: This method is a placeholder. Real CapUnits will define their own constructor.
+      parameters:
+        - name: spec_data
+          type: dict
+          description: A dictionary conforming to this CapUnit specification.
+          required: true
+      returns:
+        type: None
+      raises: []
+
+  properties:
+    - name: name
+      type: str
+      description: CapUnit name (matches filename, Python identifier rules).
+      readonly: true
+
+    - name: version
+      type: str
+      description: Semantic version 2.0.0 (e.g., 1.2.3).
+      readonly: true
+
+    - name: python_version
+      type: str
+      description: Supported Python version range (PEP 440 format).
+      readonly: true
+
+    - name: description
+      type: str
+      description: Short one-line description of the CapUnit.
+      readonly: true
+
+    - name: long_description
+      type: str
+      description: Detailed description (Markdown supported).
+      readonly: true
+
+    - name: status
+      type: str
+      description: Lifecycle status of the CapUnit.
+      readonly: true
+
+    - name: author
+      type: str
+      description: Author information (name <email>).
+      readonly: true
+
+    - name: created
+      type: str
+      description: Creation date (ISO 8601).
+      readonly: true
+
+    - name: updated
+      type: str
+      description: Last update date (ISO 8601).
+      readonly: true
+
+    - name: license
+      type: str
+      description: License identifier (MIT, Apache-2.0, etc.).
+      readonly: true
+
+    - name: built_in_deps
+      type: list[str]
+      description: Python built-in dependencies.
+      readonly: true
+
+    - name: dependencies
+      type: list[str]
+      description: Runtime dependencies (PEP 508 format).
+      readonly: true
+
+    - name: dev_dependencies
+      type: list[str]
+      description: Development/test dependencies (PEP 508 format).
+      readonly: true
+
+    - name: code_standards
+      type: object
+      description: Code quality and style standards.
+      readonly: true
+
+    - name: changelog
+      type: list[object]
+      description: Version change log.
+      readonly: true
+
+    - name: interface
+      type: object
+      description: Core interface definition.
+      readonly: true
+
+    - name: examples
+      type: list[object]
+      description: Usage examples.
+      readonly: true
+
+    - name: tests
+      type: list[str]
+      description: Test cases or suggestions.
+      readonly: true
+
+examples:
+  - description: How to validate a .capunit file against this spec.
+    code: |
+      import jsonschema
+      import yaml
+
+      # Load this spec (capunit_spec.yaml)
+      with open("capunit_spec.yaml", "r") as f:
+          spec = yaml.safe_load(f)
+
+      # Load your .capunit file
+      with open("my_capability.capunit", "r") as f:
+          my_capunit = yaml.safe_load(f)
+
+      # Validate
+      jsonschema.validate(instance=my_capunit, schema=spec)
+
+tests:
+  - All fields in a .capunit file must be defined in this specification.
+  - No additional properties are allowed (additionalProperties: false).
+  - The 'name' field must match the regex pattern for a valid Python identifier.
+  - The 'version' field must be a valid Semantic Version 2.0.0 string.
+  - The 'status' field must be one of the enumerated lifecycle states.

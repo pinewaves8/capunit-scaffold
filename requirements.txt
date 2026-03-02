@@ -1,0 +1,6 @@
+jsonschema>=4.21.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+openai>=1.13.3  # 支持 OpenAI API（可替换为其他 LLM SDK）
+click>=8.1.7    # CLI 构建
+colorama>=0.4.6 # 终端彩色输出

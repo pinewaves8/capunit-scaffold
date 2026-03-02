@@ -1,0 +1,126 @@
+name: FileProcessor
+version: 1.1.0
+python_version: ">=3.8,<3.14"
+description: 文本文件读写与单词统计工具
+long_description: |
+  提供文本文件的同步读写、单词统计、行数统计。
+  统一异常处理，支持多种编码，适合自动化流水线使用。
+status: completed
+author: Alice <alice@example.com>
+created: 2025-01-15
+updated: 2025-02-28
+license: MIT
+
+built_in_deps:
+  - pathlib
+  - os
+  - typing
+  - logging
+
+dependencies: []
+dev_dependencies:
+  - pytest>=7.0.0
+  - pytest-cov>=4.0.0
+
+code_standards:
+  pep8: true
+  typing: true
+  logging: true
+  error_handling: detailed
+  coverage: 90
+
+changelog:
+  - version: 1.1.0
+    date: 2025-02-28
+    changes: 新增行数统计、编码校验、完善日志
+  - version: 1.0.0
+    date: 2025-01-15
+    changes: 初始版本，支持读写与单词统计
+
+interface:
+  class_name: FileProcessor
+  doc: 文本文件处理器，提供读写、单词统计、行数统计能力
+  methods:
+    - name: __init__
+      description: 初始化文件路径
+      parameters:
+        - name: file_path
+          type: str
+          description: 文件路径
+          required: true
+          example_value: "./data.txt"
+          validators:
+            - min_length: 1
+      returns:
+        type: None
+        description: 无返回
+      raises: []
+
+    - name: read
+      description: 读取文件全部内容
+      parameters:
+        - name: encoding
+          type: str
+          description: 文件编码
+          required: false
+          default: utf-8
+          example_value: utf-8
+      returns:
+        type: str
+        description: 文件内容
+        example_value: "hello world"
+      raises:
+        - exception: FileNotFoundError
+          description: 文件不存在
+        - exception: PermissionError
+          description: 权限不足
+        - exception: UnicodeDecodeError
+          description: 编码不匹配
+
+    - name: write
+      description: 覆盖写入文件
+      parameters:
+        - name: content
+          type: str
+          description: 写入内容
+          required: true
+          example_value: "test content"
+          validators:
+            - max_length: 1000000
+        - name: encoding
+          type: str
+          required: false
+          default: utf-8
+      returns:
+        type: int
+        example_value: 12
+      raises:
+        - exception: PermissionError
+        - exception: OSError
+
+    - name: count_words
+      description: 按空格统计单词数
+      parameters: []
+      returns:
+        type: int
+        example_value: 3
+      raises:
+        - exception: FileNotFoundError
+
+  properties:
+    - name: path
+      type: pathlib.Path
+      description: 文件路径（只读）
+      readonly: true
+
+examples:
+  - description: 基础使用示例
+    code: |
+      proc = FileProcessor("test.txt")
+      print(proc.read())
+      print(proc.count_words())
+
+tests:
+  - 测试正常文件读写
+  - 测试空文件、不存在文件、权限异常
+  - 测试不同编码
